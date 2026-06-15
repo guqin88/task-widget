@@ -1013,7 +1013,7 @@ function renderProjectList() {
     const subCount = (p.subItems || []).length;
     return '<div class="project-list-item' + (p.id === state.selectedProjectId ? ' active' : '') + '" onclick="selectProject(\'' + p.id + '\')">' +
       '<div class="pl-name">' + esc(p.name) + '</div>' +
-      '<div class="pl-meta"><span class="pl-type-tag">' + esc(p.type || '未分类') + '</span><span> · ' + subCount + '个单项</span></div>' +
+      '<div class="pl-meta"><span class="pl-type-tag">' + esc(Array.isArray(p.type) ? p.type.join(', ') : (p.type || '未分类')) + '</span><span> · ' + subCount + '个单项</span></div>' +
       '</div>';
   }).join('');
 }
@@ -1049,7 +1049,7 @@ function renderProjectDetail() {
     '<span class="pi-name">' + esc(project.name) + '</span>' +
     '<span class="pi-tag ' + statusClass + '">' + esc(project.status) + '</span>' +
     '<span class="pi-client">委托单位：' + esc(project.client || '未填写') + '</span>' +
-    '<span class="pi-edit" onclick="editProject(\'' + project.id + '\')" title="编辑项目">✏️</span>' +
+    '<span class="pi-edit" onclick="editProject(\'' + project.id + '\')" title="编辑项目">✏️</span> <span class="pi-delete" onclick="deleteProject(\' + project.id + \')" title="删除项目">🗑</span>' +
     '</div>';
   
   // 单项 Tab 条
@@ -1181,13 +1181,17 @@ function openProjectModal(editId) {
     var p = state.projects.find(function(x) { return x.id === editId; });
     if (p) {
       document.getElementById('project-name-input').value = p.name || '';
-      document.getElementById('project-type-input').value = p.type || '';
+          // Populate type checkboxes from project type (array or string)
+    var typeCbs = document.getElementById('project-type-input').querySelectorAll('input[type=checkbox]');
+    var pTypes = Array.isArray(p.type) ? p.type : (p.type ? [p.type] : []);
+    typeCbs.forEach(function(cb) { cb.checked = pTypes.indexOf(cb.value) >= 0; });
       document.getElementById('project-client-input').value = p.client || '';
       document.getElementById('project-status-input').value = p.status || '待实施';
     }
   } else {
     document.getElementById('project-name-input').value = '';
-    document.getElementById('project-type-input').value = '';
+    // Uncheck all type checkboxes for new project
+document.getElementById('project-type-input').querySelectorAll('input[type=checkbox]').forEach(function(cb) { cb.checked = false; });
     document.getElementById('project-client-input').value = '';
     document.getElementById('project-status-input').value = '进行中';
   }
@@ -1203,7 +1207,7 @@ function closeProjectModal() {
 
 async function confirmProject() {
   var name = document.getElementById('project-name-input').value.trim();
-  var type = document.getElementById('project-type-input').value;
+  var type = []; document.getElementById('project-type-input').querySelectorAll('input[type=checkbox]:checked').forEach(function(cb) { type.push(cb.value); });
   var client = document.getElementById('project-client-input').value.trim();
   var status = document.getElementById('project-status-input').value;
   if (!name) return;

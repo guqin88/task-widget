@@ -283,24 +283,23 @@ LM Studio: localhost:1234/v1 · AnythingLLM: localhost:3001/api
     <h3 id="project-modal-title">新增项目</h3>
     <label>项目名称</label>
     <input type="text" id="project-name-input" placeholder="输入项目名称" />
-    <label>项目类型</label>
-    <select id="project-type-input">
-      <option value="">请选择</option>
-      <option value="建筑">建筑</option>
-      <option value="电气">电气</option>
-      <option value="线路">线路</option>
-      <option value="农配网">农配网</option>
-      <option value="技改大修">技改大修</option>
-      <option value="其他">其他</option>
-      <option value="编制概算">编制概算</option>
-      <option value="初设评审">初设评审</option>
-      <option value="编制预算、限价及清单">编制预算、限价及清单</option>
-      <option value="施工图预算评审、限价及清单审核">施工图预算评审、限价及清单审核</option>
-      <option value="结算审价">结算审价</option>
-      <option value="结算审核">结算审核</option>
-      <option value="结算审计">结算审计</option>
-      <option value="全过程造价咨询">全过程造价咨询</option>
-    </select>
+    <label>项目类型（可多选）</label>
+    <div class="type-checkbox-group" id="project-type-input">
+      <label class="type-cb"><input type="checkbox" value="建筑"> 建筑</label>
+      <label class="type-cb"><input type="checkbox" value="电气"> 电气</label>
+      <label class="type-cb"><input type="checkbox" value="线路"> 线路</label>
+      <label class="type-cb"><input type="checkbox" value="农配网"> 农配网</label>
+      <label class="type-cb"><input type="checkbox" value="技改大修"> 技改大修</label>
+      <label class="type-cb"><input type="checkbox" value="其他"> 其他</label>
+      <label class="type-cb"><input type="checkbox" value="编制概算"> 编制概算</label>
+      <label class="type-cb"><input type="checkbox" value="初设评审"> 初设评审</label>
+      <label class="type-cb"><input type="checkbox" value="编制预算、限价及清单"> 编制预算、限价及清单</label>
+      <label class="type-cb"><input type="checkbox" value="施工图预算评审、限价及清单审核"> 施工图预算评审、限价及清单审核</label>
+      <label class="type-cb"><input type="checkbox" value="结算审价"> 结算审价</label>
+      <label class="type-cb"><input type="checkbox" value="结算审核"> 结算审核</label>
+      <label class="type-cb"><input type="checkbox" value="结算审计"> 结算审计</label>
+      <label class="type-cb"><input type="checkbox" value="全过程造价咨询"> 全过程造价咨询</label>
+    </div>
     <label>委托单位</label>
     <input type="text" id="project-client-input" placeholder="输入委托单位名称" />
     <label>项目状态</label>
