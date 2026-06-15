@@ -822,6 +822,7 @@ async function exportDOCX() {
     sections: currentReportSections.map(s => ({
       title: s.title,
       type: s.type,
+      id: s.id,
       data: s.data,
       aiContent: s.aiContent,
       placeholder: s.placeholder
