@@ -1,7 +1,7 @@
 const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, AlignmentType } = require('docx');
+const { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, AlignmentType, ImageRun } = require('docx');
 
 const DATA_PATH = path.join(app.getPath('userData'), 'task-widget-tasks.json');
 
@@ -99,7 +99,11 @@ app.whenReady().then(() => {
       filters: [{ name: 'Word 文档', extensions: ['docx'] }]
     });
     if (!filePath) return { success: false, reason: 'cancelled' };
-    const { title, dateRange, sections } = reportData;
+    const { title, dateRange, sections, chartImages } = reportData;
+    var chartMap = {};
+    if (chartImages && chartImages.length > 0) {
+      chartImages.forEach(function(c) { chartMap[c.sectionId] = c.imageBuffer; });
+    }
     const children = [];
     children.push(new Paragraph({ children: [new TextRun({ text: title, bold: true, size: 36 })], alignment: AlignmentType.CENTER, spacing: { after: 100 } }));
     if (dateRange) {
@@ -163,6 +167,29 @@ app.whenReady().then(() => {
             spacing: { after: 200 }
           }));
         }
+      }
+      // After section content, embed matching chart image if available
+      var sectionChartId = null;
+      if (section.id.indexOf('kpi') >= 0 || section.id.indexOf('progress') >= 0) {
+        sectionChartId = 'progress';
+      } else if (section.id.indexOf('type_dist') >= 0) {
+        sectionChartId = 'type';
+      } else if (section.id.indexOf('trend') >= 0) {
+        sectionChartId = 'trend';
+      }
+      if (sectionChartId && chartMap[sectionChartId] && chartMap[sectionChartId].length > 0) {
+        var imgBuffer = Buffer.from(chartMap[sectionChartId]);
+        children.push(new Paragraph({
+          children: [
+            new ImageRun({
+              data: imgBuffer,
+              type: 'png',
+              transformation: { width: 4800000, height: 2880000 }
+            })
+          ],
+          alignment: AlignmentType.CENTER,
+          spacing: { before: 200, after: 200 }
+        }));
       }
     });
     const doc = new Document({ sections: [{ children }] });
