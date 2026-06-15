@@ -1,11 +1,38 @@
 const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+const http = require('http');
+const https = require('https');
 const path = require('path');
 const fs = require('fs');
 const { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, AlignmentType, ImageRun } = require('docx');
 
-const { Agent, setGlobalDispatcher } = require("undici");
-const agent = new Agent({ headersTimeout: 300000, bodyTimeout: 600000 });
-setGlobalDispatcher(agent);
+
+// HTTP request helper (avoids Undici headersTimeout issue with fetch)
+function httpRequest(url, options, body, timeoutMs) {
+  return new Promise(function(resolve, reject) {
+    var mod = url.startsWith('https') ? https : http;
+    var parsedUrl = new URL(url);
+    var reqOptions = {
+      hostname: parsedUrl.hostname,
+      port: parsedUrl.port || (url.startsWith('https') ? 443 : 80),
+      path: parsedUrl.pathname + parsedUrl.search,
+      method: options.method || 'POST',
+      headers: options.headers || {},
+      timeout: timeoutMs || 300000
+    };
+    var req = mod.request(reqOptions, function(res) {
+      var chunks = [];
+      res.on('data', function(c) { chunks.push(c); });
+      res.on('end', function() {
+        var data = Buffer.concat(chunks).toString('utf-8');
+        resolve({ statusCode: res.statusCode, data: data });
+      });
+    });
+    req.on('error', function(e) { reject(e); });
+    req.on('timeout', function() { req.destroy(); reject(new Error('Request timeout')); });
+    if (body) req.write(body);
+    req.end();
+  });
+}
 
 const DATA_PATH = path.join(app.getPath('userData'), 'task-widget-tasks.json');
 
@@ -252,22 +279,20 @@ app.whenReady().then(() => {
       if (endpoint && !endpoint.startsWith('http://') && !endpoint.startsWith('https://')) {
         endpoint = 'http://' + endpoint;
       }
-      const response = await fetch(endpoint + '/chat/completions', {
+      var body = JSON.stringify({
+        model: model || 'deepseek-chat',
+        messages: [{ role: 'user', content: 'Hi' }],
+        max_tokens: 10
+      });
+      var result = await httpRequest(endpoint + '/chat/completions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': apiKey ? 'Bearer ' + apiKey : ''
-        },
-        body: JSON.stringify({
-          model: model || 'deepseek-chat',
-          messages: [{ role: 'user', content: 'Hi' }],
-          max_tokens: 10
-        }),
-        signal: AbortSignal.timeout(10000)
-      });
-      if (!response.ok) {
-        const errText = await response.text().catch(() => '');
-        return { success: false, error: 'HTTP ' + response.status + ': ' + errText.substring(0,100) };
+        }
+      }, body, 10000);
+      if (result.statusCode !== 200) {
+        return { success: false, error: 'HTTP ' + result.statusCode + ': ' + result.data.substring(0,100) };
       }
       return { success: true };
     } catch(e) {
@@ -285,33 +310,29 @@ app.whenReady().then(() => {
       if (endpoint && !endpoint.startsWith('http://') && !endpoint.startsWith('https://')) {
         endpoint = 'http://' + endpoint;
       }
-      const controller = new AbortController();
       if (!model) model = 'deepseek-chat';
       var isLocalEndpoint = endpoint && (endpoint.indexOf('localhost') >= 0 || endpoint.indexOf('127.0.0.1') >= 0);
-      const timeoutId = setTimeout(function() { controller.abort(); }, isLocalEndpoint ? 600000 : 120000);
-      const response = await fetch(endpoint + '/chat/completions', {
+      var timeoutMs = isLocalEndpoint ? 600000 : 120000;
+      var body = JSON.stringify({
+        model: model,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ],
+        temperature: 0.85,
+        max_tokens: 4096
+      });
+      var result = await httpRequest(endpoint + '/chat/completions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': apiKey ? 'Bearer ' + apiKey : ''
-        },
-        body: JSON.stringify({
-          model: model,
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt }
-          ],
-          temperature: 0.85,
-          max_tokens: 4096
-        }),
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
-      if (!response.ok) {
-        const errText = await response.text().catch(() => '');
-        throw new Error('HTTP ' + response.status + ': ' + errText.substring(0,200));
+        }
+      }, body, timeoutMs);
+      if (result.statusCode !== 200) {
+        throw new Error('HTTP ' + result.statusCode + ': ' + result.data.substring(0,200));
       }
-      const data = await response.json();
+      var data = JSON.parse(result.data);
       return { success: true, content: data.choices[0].message.content };
     } catch(e) {
       var errMsg = e.message || String(e);
