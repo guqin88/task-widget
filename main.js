@@ -228,6 +228,63 @@ app.whenReady().then(() => {
     fs.writeFileSync(filePath, buffer);
     return { success: true, filePath };
   });
+
+  // 导出任务清单表格版（不经过 AI）
+  ipcMain.handle('export-task-table', async (event, { tasks, dateRange }) => {
+    const browserWin = BrowserWindow.fromWebContents(event.sender);
+    if (!browserWin) throw new Error('Window not found');
+    const { filePath } = await dialog.showSaveDialog(browserWin, {
+      defaultPath: `tasks-${new Date().toISOString().slice(0, 10)}.docx`,
+      filters: [{ name: 'Word 文档', extensions: ['docx'] }]
+    });
+    if (!filePath) return { success: false, reason: 'cancelled' };
+    
+    const children = [];
+    children.push(new Paragraph({
+      children: [new TextRun({ text: '任务清单', bold: true, size: 36 })],
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 100 }
+    }));
+    if (dateRange) {
+      children.push(new Paragraph({
+        children: [new TextRun({ text: dateRange, size: 20, color: '888888' })],
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 400 }
+      }));
+    }
+    
+    // Header row
+    const headerRow = new TableRow({
+      tableHeader: true,
+      children: [
+        new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: '任务名称', bold: true })] })] }),
+        new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: '优先级', bold: true })] })] }),
+        new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: '状态', bold: true })] })] }),
+        new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: '分类', bold: true })] })] }),
+        new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: '截止日期', bold: true })] })] }),
+      ]
+    });
+    
+    const dataRows = (tasks || []).map(function(t) {
+      var statusLabel = t.status === 'Done' ? '已完成' : t.status === 'Doing' ? '进行中' : '未开始';
+      return new TableRow({
+        children: [
+          new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: t.title || '' })] })] }),
+          new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: t.priority || '' })] })] }),
+          new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: statusLabel })] })] }),
+          new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: t.category || '' })] })] }),
+          new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: t.dueDate || '' })] })] }),
+        ]
+      });
+    });
+    
+    children.push(new Table({ rows: [headerRow, ...dataRows] }));
+    const doc = new Document({ sections: [{ children }] });
+    const buffer = await Packer.toBuffer(doc);
+    fs.writeFileSync(filePath, buffer);
+    return { success: true, filePath };
+  });
+  
   // PDF 导出
   ipcMain.handle('export-pdf', async (event) => {
     const browserWin = BrowserWindow.fromWebContents(event.sender);

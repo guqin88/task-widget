@@ -27,4 +27,5 @@ contextBridge.exposeInMainWorld('api', {
   addPhase: (projectId, subItemId, name, startDate, endDate, status) => ipcRenderer.invoke('add-phase', { projectId, subItemId, name, startDate, endDate, status }),
   updatePhase: (projectId, subItemId, phaseId, name, startDate, endDate, status) => ipcRenderer.invoke('update-phase', { projectId, subItemId, phaseId, name, startDate, endDate, status }),
   deletePhase: (projectId, subItemId, phaseId) => ipcRenderer.invoke('delete-phase', { projectId, subItemId, phaseId }),
+  exportTaskTable: (data) => ipcRenderer.invoke('export-task-table', data),
 });

@@ -190,12 +190,12 @@ function filterTasks(tasks, filter) {
 
 // === Expanded ===
 function renderExpanded() {
-  renderSmallCalendar();
-  renderTodayStats();
-  renderMonthStats();
-  renderKeyTasks();
-  renderChart();
-  renderBigCalendar();
+  try { renderSmallCalendar(); } catch(e) { console.log('renderSmallCalendar error:', e); }
+  try { renderTodayStats(); } catch(e) { console.log('renderTodayStats error:', e); }
+  try { renderMonthStats(); } catch(e) { console.log('renderMonthStats error:', e); }
+  try { renderKeyTasks(); } catch(e) { console.log('renderKeyTasks error:', e); }
+  try { renderChart(); } catch(e) { console.log('renderChart error:', e); }
+  try { renderBigCalendar(); } catch(e) { console.log('renderBigCalendar error:', e); }
   
   document.getElementById('chart-month-label').textContent = `${state.currentYear}年${state.currentMonth+1}月`;
   document.getElementById('big-month-label').textContent = `${state.currentYear}年${state.currentMonth+1}月`;
@@ -801,6 +801,43 @@ function insertSuggestion(el) {
     const text = el.textContent.trim();
     editable.focus();
     document.execCommand('insertText', false, `• ${text}\n`);
+  }
+}
+
+
+
+// 导出任务清单表格版（不经过 AI）
+async function exportTaskTable() {
+  var startDate = document.getElementById('report-date-start').value;
+  var endDate = document.getElementById('report-date-end').value;
+  if (!startDate || !endDate) {
+    alert('请先选择日期范围');
+    return;
+  }
+  
+  var filtered = state.tasks.filter(function(t) {
+    return t.dueDate && t.dueDate >= startDate && t.dueDate <= endDate;
+  });
+  
+  if (filtered.length === 0) {
+    alert('该时间范围内没有任务');
+    return;
+  }
+  
+  try {
+    var result = await window.api.exportTaskTable({
+      tasks: filtered,
+      dateRange: startDate + ' ~ ' + endDate
+    });
+    if (result && result.success) {
+      alert('✅ 任务表格已导出到：' + result.filePath);
+    } else if (result && result.reason === 'cancelled') {
+      // 用户取消
+    } else {
+      alert('❌ 导出失败');
+    }
+  } catch(e) {
+    alert('❌ 导出出错：' + e.message);
   }
 }
 
@@ -1464,6 +1501,7 @@ window.onTemplateChange = onTemplateChange;
 window.onReportTypeChange = onReportTypeChange;
 window.generateReport = generateReport;
 window.exportDOCX = exportDOCX;
+window.exportTaskTable = exportTaskTable;
 window.insertSuggestion = insertSuggestion;
 window.loadReportTemplates = loadReportTemplates;
 window.openAISettings = openAISettings;
