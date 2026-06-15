@@ -114,7 +114,7 @@ new ImageRun({
 
 ```
 {
-  "id": "consulting",
+  "id": "engineer",
   "name": "咨询工程师",
   "category": "personal",
   "group": "个人模板",

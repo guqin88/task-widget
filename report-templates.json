@@ -1,0 +1,1904 @@
+[
+  {
+    "id": "sale",
+    "name": "销售",
+    "category": "position",
+    "group": "岗位模板",
+    "icon": "📈",
+    "description": "销售岗位工作汇报模板，覆盖销售业绩追踪、客户推进及目标达成分析",
+    "reportTypes": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "reportConfigs": [
+      {
+        "reportType": "weekly",
+        "sections": [
+          {
+            "id": "sale_weekly_kpi",
+            "title": "一、核心销售数据",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本周完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "sale_weekly_tasks",
+            "title": "二、本周销售任务",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "sale_weekly_analysis",
+            "title": "三、销售分析与策略",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本周客户跟进情况、成交转化分析及策略调整..."
+          },
+          {
+            "id": "sale_weekly_next",
+            "title": "四、下周待跟进事项",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下周跟进项，或手动补充..."
+          }
+        ]
+      },
+      {
+        "reportType": "monthly",
+        "sections": [
+          {
+            "id": "sale_monthly_kpi",
+            "title": "一、月度销售指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本月完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "sale_monthly_tasks",
+            "title": "二、本月销售任务清单",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "sale_monthly_summary",
+            "title": "三、月度销售总结与改进",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结本月销售业绩达成情况、客户开发成果、团队协作及改进方向..."
+          },
+          {
+            "id": "sale_monthly_next",
+            "title": "四、下月销售目标",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下月目标，或手动设定下月销售重点..."
+          }
+        ]
+      },
+      {
+        "reportType": "yearly",
+        "sections": [
+          {
+            "id": "sale_yearly_kpi",
+            "title": "一、年度销售达成",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "年度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "sale_yearly_tasks",
+            "title": "二、年度销售成果",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "sale_yearly_review",
+            "title": "三、年度销售复盘与次年规划",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请复盘全年销售业绩、市场拓展、团队建设情况，并规划次年销售策略与目标..."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "operation",
+    "name": "运营",
+    "category": "position",
+    "group": "岗位模板",
+    "icon": "📊",
+    "description": "运营岗位工作汇报模板，聚焦运营数据监控、活动执行及效果优化",
+    "reportTypes": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "reportConfigs": [
+      {
+        "reportType": "weekly",
+        "sections": [
+          {
+            "id": "ops_weekly_kpi",
+            "title": "一、本周运营数据",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本周完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "ops_weekly_tasks",
+            "title": "二、本周运营任务",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "ops_weekly_analysis",
+            "title": "三、运营分析与策略调整",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本周运营活动执行情况、数据变化趋势及策略调整方向..."
+          },
+          {
+            "id": "ops_weekly_next",
+            "title": "四、下周待办事项",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下周重点，或手动补充运营计划..."
+          }
+        ]
+      },
+      {
+        "reportType": "monthly",
+        "sections": [
+          {
+            "id": "ops_monthly_kpi",
+            "title": "一、月度运营指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本月完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "ops_monthly_tasks",
+            "title": "二、本月运营任务清单",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "ops_monthly_summary",
+            "title": "三、月度运营总结",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结本月运营核心指标、活动效果、用户反馈及优化方向..."
+          },
+          {
+            "id": "ops_monthly_next",
+            "title": "四、下月运营重点",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下月重点，或手动设定运营规划..."
+          }
+        ]
+      },
+      {
+        "reportType": "yearly",
+        "sections": [
+          {
+            "id": "ops_yearly_kpi",
+            "title": "一、年度运营指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "年度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "ops_yearly_tasks",
+            "title": "二、年度运营成果",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "ops_yearly_review",
+            "title": "三、年度运营复盘与规划",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请复盘全年运营工作、关键项目成果、团队成长，并规划次年运营战略..."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rd",
+    "name": "研发",
+    "category": "position",
+    "group": "岗位模板",
+    "icon": "💻",
+    "description": "研发岗位工作汇报模板，跟踪开发进度、技术质量及版本发布",
+    "reportTypes": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "reportConfigs": [
+      {
+        "reportType": "weekly",
+        "sections": [
+          {
+            "id": "rd_weekly_kpi",
+            "title": "一、本周研发进度",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本周完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "临期风险事项",
+                "source": "task_count_danger"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "rd_weekly_tasks",
+            "title": "二、本周开发任务",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "rd_weekly_tech",
+            "title": "三、研发问题与风险",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本周技术难点、Bug修复情况、代码审查结果及潜在风险..."
+          },
+          {
+            "id": "rd_weekly_next",
+            "title": "四、下周开发计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下周开发项，或手动补充技术规划..."
+          }
+        ]
+      },
+      {
+        "reportType": "monthly",
+        "sections": [
+          {
+            "id": "rd_monthly_kpi",
+            "title": "一、月度研发指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本月完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "rd_monthly_tasks",
+            "title": "二、本月发布与任务清单",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "rd_monthly_tech",
+            "title": "三、月度技术复盘",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结本月版本发布情况、技术改进、架构优化、性能调优及团队协作..."
+          },
+          {
+            "id": "rd_monthly_next",
+            "title": "四、下月研发重点",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下月研发重点，或手动设定技术路线..."
+          }
+        ]
+      },
+      {
+        "reportType": "yearly",
+        "sections": [
+          {
+            "id": "rd_yearly_kpi",
+            "title": "一、年度研发成果",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "年度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "rd_yearly_tasks",
+            "title": "二、年度技术成果",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "rd_yearly_review",
+            "title": "三、年度技术复盘与规划",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请复盘全年技术项目、架构演进、技术债务治理、团队建设，并规划次年技术方向..."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "admin",
+    "name": "行政",
+    "category": "position",
+    "group": "岗位模板",
+    "icon": "📋",
+    "description": "行政岗位工作汇报模板，涵盖行政事务、预算执行及合规管理",
+    "reportTypes": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "reportConfigs": [
+      {
+        "reportType": "weekly",
+        "sections": [
+          {
+            "id": "admin_weekly_kpi",
+            "title": "一、本周行政事务",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本周完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "admin_weekly_tasks",
+            "title": "二、本周行政任务",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "admin_weekly_record",
+            "title": "三、行政事务记录",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请记录本周行政事务处理情况、会议安排、文件流转及后勤保障..."
+          },
+          {
+            "id": "admin_weekly_next",
+            "title": "四、下周待办事项",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下周重点，或手动补充行政工作安排..."
+          }
+        ]
+      },
+      {
+        "reportType": "monthly",
+        "sections": [
+          {
+            "id": "admin_monthly_kpi",
+            "title": "一、月度行政指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本月完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "admin_monthly_tasks",
+            "title": "二、本月行政任务清单",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "admin_monthly_budget",
+            "title": "三、预算与合规情况",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本月预算执行、费用报销、合规检查、资产盘点及制度建设情况..."
+          },
+          {
+            "id": "admin_monthly_next",
+            "title": "四、下月行政重点",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下月重点，或手动设定行政工作计划..."
+          }
+        ]
+      },
+      {
+        "reportType": "yearly",
+        "sections": [
+          {
+            "id": "admin_yearly_kpi",
+            "title": "一、年度行政指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "年度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "admin_yearly_tasks",
+            "title": "二、年度行政成果",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "admin_yearly_review",
+            "title": "三、年度行政工作总结与规划",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结全年行政工作、预算执行、制度优化、团队建设，并规划次年行政工作方向..."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "construction-mgmt",
+    "name": "建设管理单位",
+    "category": "org",
+    "group": "单位类型模板",
+    "icon": "🏗️",
+    "description": "建设管理单位工作汇报模板，聚焦项目投资、进度、质量安全全流程管控",
+    "reportTypes": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "reportConfigs": [
+      {
+        "reportType": "weekly",
+        "sections": [
+          {
+            "id": "cm_weekly_kpi",
+            "title": "一、本周关键指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本周完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "临期风险事项",
+                "source": "task_count_danger"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "cm_weekly_key",
+            "title": "二、本周重点任务",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "cm_weekly_progress",
+            "title": "三、现场进度",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本周现场施工进度、关键节点完成情况、滞后工序及原因分析..."
+          },
+          {
+            "id": "cm_weekly_invest",
+            "title": "四、投资控制",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本周资金使用、合同支付、变更签证及投资偏差分析..."
+          },
+          {
+            "id": "cm_weekly_quality",
+            "title": "五、质量安全",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本周质量检查、安全巡查、隐患整改及事故情况..."
+          },
+          {
+            "id": "cm_weekly_coord",
+            "title": "六、需协调事项",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择需协调解决的未完成任务，或手动补充需业主/设计/施工方协调事项..."
+          },
+          {
+            "id": "cm_weekly_plan",
+            "title": "七、下周计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下周重点，或手动设定下周工作计划..."
+          }
+        ]
+      },
+      {
+        "reportType": "monthly",
+        "sections": [
+          {
+            "id": "cm_monthly_kpi",
+            "title": "一、项目总体态势",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本月完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "cm_monthly_kpi_table",
+            "title": "二、关键指标表",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "投资完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "进度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "滞后事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "cm_monthly_events",
+            "title": "三、本月大事记",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "cm_monthly_eval",
+            "title": "四、各参建单位评价",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请评价本月设计、施工、监理等各参建单位履约表现、配合情况及存在问题..."
+          },
+          {
+            "id": "cm_monthly_next",
+            "title": "五、下月重点",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下月重点，或手动设定下月项目管控计划..."
+          }
+        ]
+      },
+      {
+        "reportType": "yearly",
+        "sections": [
+          {
+            "id": "cm_yearly_kpi",
+            "title": "一、年度指标回顾",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "年度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "cm_yearly_milestones",
+            "title": "二、重大节点复盘",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "cm_yearly_eval",
+            "title": "三、参建方履约评价",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请评价各参建单位全年履约情况、合同执行、质量安全及配合度..."
+          },
+          {
+            "id": "cm_yearly_compliance",
+            "title": "四、合规与档案",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结全年合规审查、审计整改、档案归档及制度执行情况..."
+          },
+          {
+            "id": "cm_yearly_plan",
+            "title": "五、次年规划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择待办事项作为次年工作基础，或手动设定次年项目规划..."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "design",
+    "name": "设计单位",
+    "category": "org",
+    "group": "单位类型模板",
+    "icon": "✏️",
+    "description": "设计单位工作汇报模板，覆盖出图进度、设计变更及现场配合",
+    "reportTypes": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "reportConfigs": [
+      {
+        "reportType": "weekly",
+        "sections": [
+          {
+            "id": "design_weekly_kpi",
+            "title": "一、本周设计关键指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本周完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "临期事项",
+                "source": "task_count_danger"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "design_weekly_output",
+            "title": "二、本周出图清单",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "design_weekly_change",
+            "title": "三、设计变更",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请列出本周设计变更编号、变更内容、原因及审批状态..."
+          },
+          {
+            "id": "design_weekly_support",
+            "title": "四、现场配合",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本周现场技术服务、技术交底、施工问题处理及设计巡检情况..."
+          },
+          {
+            "id": "design_weekly_confirm",
+            "title": "五、需业主确认",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择需业主确认的待办事项，或手动补充需确认内容..."
+          },
+          {
+            "id": "design_weekly_plan",
+            "title": "六、下周出图计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下周出图计划，或手动补充设计工作安排..."
+          }
+        ]
+      },
+      {
+        "reportType": "monthly",
+        "sections": [
+          {
+            "id": "design_monthly_kpi",
+            "title": "一、设计进度曲线",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本月完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "design_monthly_changes",
+            "title": "二、变更统计表",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "design_monthly_quality",
+            "title": "三、设计质量",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结本月设计图纸审查情况、质量问题、设计优化及标准化执行..."
+          },
+          {
+            "id": "design_monthly_service",
+            "title": "四、配合服务",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本月施工现场配合、技术答疑、会议参与及业主反馈..."
+          },
+          {
+            "id": "design_monthly_next",
+            "title": "五、下月设计任务",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下月设计任务，或手动设定下月工作安排..."
+          }
+        ]
+      },
+      {
+        "reportType": "yearly",
+        "sections": [
+          {
+            "id": "design_yearly_kpi",
+            "title": "一、年度设计完成量",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "年度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "design_yearly_changes",
+            "title": "二、变更分析",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "design_yearly_innovation",
+            "title": "三、获奖与创新",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结全年设计获奖、技术创新、BIM应用、标准编制及知识成果..."
+          },
+          {
+            "id": "design_yearly_eval",
+            "title": "四、配合评价",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请评价全年现场配合服务、业主满意度、设计回访及服务改进..."
+          },
+          {
+            "id": "design_yearly_plan",
+            "title": "五、次年计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择待办事项作为次年设计工作基础，或手动设定次年设计规划..."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "construction",
+    "name": "施工单位",
+    "category": "org",
+    "group": "单位类型模板",
+    "icon": "🚧",
+    "description": "施工单位工作汇报模板，聚焦施工进度、资源投入、质量安全及成本控制",
+    "reportTypes": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "reportConfigs": [
+      {
+        "reportType": "weekly",
+        "sections": [
+          {
+            "id": "con_weekly_kpi",
+            "title": "一、本周生产指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本周完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "临期风险事项",
+                "source": "task_count_danger"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "con_weekly_progress",
+            "title": "二、本周完成部位",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "con_weekly_resources",
+            "title": "三、人材机统计",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请统计本周投入人工数量、主要材料消耗、机械设备使用情况及资源调配..."
+          },
+          {
+            "id": "con_weekly_comparison",
+            "title": "四、进度对比",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请对比计划进度与实际进度，分析偏差原因及纠偏措施..."
+          },
+          {
+            "id": "con_weekly_quality",
+            "title": "五、质量验收",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本周质量检查、验收结果、不合格项整改及质量记录..."
+          },
+          {
+            "id": "con_weekly_safety",
+            "title": "六、安全日志",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请记录本周安全巡查、教育培训、隐患整改及安全措施落实情况..."
+          },
+          {
+            "id": "con_weekly_plan",
+            "title": "七、下周计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下周施工计划，或手动补充施工安排..."
+          }
+        ]
+      },
+      {
+        "reportType": "monthly",
+        "sections": [
+          {
+            "id": "con_monthly_kpi",
+            "title": "一、产值完成",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本月完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "con_monthly_front",
+            "title": "二、进度前锋线",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "con_monthly_cost",
+            "title": "三、成本控制",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请分析本月成本支出、预算对比、材料价格波动及成本控制措施..."
+          },
+          {
+            "id": "con_monthly_qs",
+            "title": "四、质量安全专题",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结本月质量检查、安全活动、事故情况、奖惩记录及改进措施..."
+          },
+          {
+            "id": "con_monthly_coord",
+            "title": "五、需协调事项",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择需协调解决的待办事项，或手动补充需业主/监理协调内容..."
+          },
+          {
+            "id": "con_monthly_plan",
+            "title": "六、下月施工计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下月施工计划，或手动设定下月施工目标..."
+          }
+        ]
+      },
+      {
+        "reportType": "yearly",
+        "sections": [
+          {
+            "id": "con_yearly_kpi",
+            "title": "一、年度生产指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "年度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "con_yearly_safety",
+            "title": "二、安全目标",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结全年安全生产目标达成情况、安全事故统计及安全体系建设..."
+          },
+          {
+            "id": "con_yearly_quality",
+            "title": "三、质量管理",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结全年工程质量验收情况、质量目标达成、QC活动及创优成果..."
+          },
+          {
+            "id": "con_yearly_economy",
+            "title": "四、经济指标",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请分析全年产值完成、成本控制、利润情况及资金回收..."
+          },
+          {
+            "id": "con_yearly_team",
+            "title": "五、团队与分包",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请评价全年团队建设、劳务分包管理、培训考核及人员流动情况..."
+          },
+          {
+            "id": "con_yearly_plan",
+            "title": "六、次年计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择待办事项作为次年施工基础，或手动设定次年施工规划..."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "supervision",
+    "name": "监理单位",
+    "category": "org",
+    "group": "单位类型模板",
+    "icon": "🔍",
+    "description": "监理单位工作汇报模板，涵盖质量监理、安全监理及合同管理全维度",
+    "reportTypes": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "reportConfigs": [
+      {
+        "reportType": "weekly",
+        "sections": [
+          {
+            "id": "sup_weekly_kpi",
+            "title": "一、本周监理指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本周完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "临期事项",
+                "source": "task_count_danger"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "sup_weekly_activities",
+            "title": "二、本周监理活动",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "sup_weekly_quality",
+            "title": "三、质量监理",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请记录本周质量检查、旁站、平行检验、质量通知单及整改闭合情况..."
+          },
+          {
+            "id": "sup_weekly_safety",
+            "title": "四、安全监理",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请记录本周安全检查、隐患整改通知、安全例会及应急预案执行情况..."
+          },
+          {
+            "id": "sup_weekly_schedule",
+            "title": "五、进度监理",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请分析本周实际进度与计划偏差、进度滞后原因及监理建议..."
+          },
+          {
+            "id": "sup_weekly_payment",
+            "title": "六、计量与支付",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请记录本周计量签证、支付审核及工程变更费用处理情况..."
+          },
+          {
+            "id": "sup_weekly_plan",
+            "title": "七、下周监理重点",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下周监理重点，或手动补充监理工作计划..."
+          }
+        ]
+      },
+      {
+        "reportType": "monthly",
+        "sections": [
+          {
+            "id": "sup_monthly_kpi",
+            "title": "一、监理工作综述",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本月完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "sup_monthly_overview",
+            "title": "二、监理工作清单",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "sup_monthly_quality",
+            "title": "三、质量评估",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请评估本月工程质量状况、验收情况、质量问题统计分析及改进建议..."
+          },
+          {
+            "id": "sup_monthly_safety",
+            "title": "四、安全评估",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请评估本月安全生产形势、隐患排查治理及安全风险管控建议..."
+          },
+          {
+            "id": "sup_monthly_schedule",
+            "title": "五、进度评估",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请评估本月施工进度执行情况、关键节点达成及纠偏措施建议..."
+          },
+          {
+            "id": "sup_monthly_contract",
+            "title": "六、合同管理",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结本月合同执行、变更索赔处理及合同争议协调情况..."
+          },
+          {
+            "id": "sup_monthly_plan",
+            "title": "七、下月监理计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下月监理重点，或手动设定下月监理工作计划..."
+          }
+        ]
+      },
+      {
+        "reportType": "yearly",
+        "sections": [
+          {
+            "id": "sup_yearly_kpi",
+            "title": "一、年度监理成效",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "年度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "sup_yearly_tasks",
+            "title": "二、年度监理工作",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "sup_yearly_risk",
+            "title": "三、重大风险管控",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结全年重大风险源管控、应急预案执行及风险管控成效..."
+          },
+          {
+            "id": "sup_yearly_satisfaction",
+            "title": "四、业主满意度",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请评价全年业主反馈、服务质量、沟通协调及满意度提升措施..."
+          },
+          {
+            "id": "sup_yearly_archive",
+            "title": "五、监理档案",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结全年监理日志、月报、专题报告归档情况及档案管理建议..."
+          },
+          {
+            "id": "sup_yearly_plan",
+            "title": "六、次年监理规划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择待办事项作为次年监理工作基础，或手动设定次年监理规划..."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "consulting",
+    "name": "咨询单位",
+    "category": "org",
+    "group": "单位类型模板",
+    "icon": "📐",
+    "description": "咨询单位工作汇报模板，覆盖造价咨询、合同管理及投资控制分析",
+    "reportTypes": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "reportConfigs": [
+      {
+        "reportType": "weekly",
+        "sections": [
+          {
+            "id": "csl_weekly_kpi",
+            "title": "一、本周咨询指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本周完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "临期事项",
+                "source": "task_count_danger"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "csl_weekly_work",
+            "title": "二、本周造价工作",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "csl_weekly_claim",
+            "title": "三、变更索赔处理",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请列出本周变更索赔事项、审核意见、谈判进展及处理结果..."
+          },
+          {
+            "id": "csl_weekly_contract",
+            "title": "四、合同管理",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请描述本周合同审核、签订及执行情况，合同异常及风险提示..."
+          },
+          {
+            "id": "csl_weekly_confirm",
+            "title": "五、需业主确认",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择需业主确认的待办事项，或手动补充需确认内容..."
+          },
+          {
+            "id": "csl_weekly_plan",
+            "title": "六、下周计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下周工作计划，或手动补充咨询工作安排..."
+          }
+        ]
+      },
+      {
+        "reportType": "monthly",
+        "sections": [
+          {
+            "id": "csl_monthly_kpi",
+            "title": "一、本月咨询指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本月完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "csl_monthly_invest",
+            "title": "二、动态投资分析",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "csl_monthly_results",
+            "title": "三、本月咨询成果",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结本月造价咨询成果、工程量清单编制、结算审核及咨询报告出具情况..."
+          },
+          {
+            "id": "csl_monthly_claims",
+            "title": "四、变更及索赔汇总",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请汇总本月变更索赔事项、金额变化、审核结论及处理进度..."
+          },
+          {
+            "id": "csl_monthly_fund",
+            "title": "五、资金计划对比",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请对比本月资金计划与实际使用情况，分析偏差原因及资金流建议..."
+          },
+          {
+            "id": "csl_monthly_risk",
+            "title": "六、风险提示",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择与风险相关的待办事项，或手动补充投资控制风险点..."
+          },
+          {
+            "id": "csl_monthly_plan",
+            "title": "七、下月咨询重点",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下月咨询重点，或手动设定下月工作计划..."
+          }
+        ]
+      },
+      {
+        "reportType": "yearly",
+        "sections": [
+          {
+            "id": "csl_yearly_kpi",
+            "title": "一、全年投资控制数据",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "年度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "csl_yearly_cases",
+            "title": "二、典型咨询案例",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "csl_yearly_contract",
+            "title": "三、合同体系运行评价",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请评价全年合同体系运行情况、合同类型分析、执行效果及优化建议..."
+          },
+          {
+            "id": "csl_yearly_satisfaction",
+            "title": "四、业主满意度",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结全年业主反馈、服务质量评价、沟通协作及改进方向..."
+          },
+          {
+            "id": "csl_yearly_plan",
+            "title": "五、次年咨询计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择待办事项作为次年咨询工作基础，或手动设定次年咨询规划..."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "engineer",
+    "name": "咨询工程师",
+    "category": "personal",
+    "group": "个人模板",
+    "icon": "🔌",
+    "description": "电网咨询单位工程师周期性工作汇报模板，覆盖项目进度跟踪、项目类型分布分析及工作内容回顾",
+    "reportTypes": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "reportConfigs": [
+      {
+        "reportType": "weekly",
+        "sections": [
+          {
+            "id": "csl_weekly_kpi",
+            "title": "一、本周核心指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本周完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "csl_weekly_progress",
+            "title": "二、项目进度总览",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请总结各项目本周进展情况、关键节点达成及需要协调的问题……"
+          },
+          {
+            "id": "csl_weekly_tasks",
+            "title": "三、详细工作内容",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "csl_weekly_next",
+            "title": "四、下周期计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下周重点，或手动补充下周工作计划……"
+          }
+        ]
+      },
+      {
+        "reportType": "monthly",
+        "sections": [
+          {
+            "id": "csl_monthly_kpi",
+            "title": "一、本月重要计划详情与核心指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "本月完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              },
+              {
+                "label": "逾期事项",
+                "source": "overdue_count"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "csl_monthly_progress",
+            "title": "二、项目进度总览",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请从项目维度总结本月工作，分析各项目推进情况及关键成果……"
+          },
+          {
+            "id": "csl_monthly_type_dist",
+            "title": "三、项目类型分布分析",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请分析本月主导项目类型分布情况，不同类型项目的工作特点与管理策略……"
+          },
+          {
+            "id": "csl_monthly_trend",
+            "title": "四、多周期趋势分析",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请分析近几个周期的工作量变化趋势及完成率波动原因……"
+          },
+          {
+            "id": "csl_monthly_tasks",
+            "title": "五、详细工作内容",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "csl_monthly_summary",
+            "title": "六、项目经验深度总结",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "请从本月完成的工作中提炼精选案例，总结经验教训与最佳实践……"
+          },
+          {
+            "id": "csl_monthly_next",
+            "title": "七、下周期计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为下月重点，或手动设定下月工作计划……"
+          }
+        ]
+      },
+      {
+        "reportType": "yearly",
+        "sections": [
+          {
+            "id": "csl_yearly_kpi",
+            "title": "一、年度核心指标",
+            "type": "auto_table",
+            "editable": false,
+            "fields": [
+              {
+                "label": "年度完成事项",
+                "source": "task_done_count"
+              },
+              {
+                "label": "完成率",
+                "source": "completion_rate"
+              },
+              {
+                "label": "任务总量",
+                "source": "task_total"
+              }
+            ],
+            "placeholder": null
+          },
+          {
+            "id": "csl_yearly_progress",
+            "title": "二、年度项目进度总览",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "从全年项目维度总结推进情况，覆盖各项目的关键里程碑及最终成果……"
+          },
+          {
+            "id": "csl_yearly_type_dist",
+            "title": "三、项目类型分布分析",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "分析全年项目类型分布特征，不同类型项目的工作量占比及管理特点……"
+          },
+          {
+            "id": "csl_yearly_trend",
+            "title": "四、年度趋势分析",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "回顾全年月度完成率变化趋势，总结效率波动原因及改进方向……"
+          },
+          {
+            "id": "csl_yearly_tasks",
+            "title": "五、全年工作内容回顾",
+            "type": "auto_list",
+            "editable": false,
+            "auto_source": "tasks_by_period",
+            "placeholder": null
+          },
+          {
+            "id": "csl_yearly_summary",
+            "title": "六、年度经验总结",
+            "type": "manual_edit",
+            "editable": true,
+            "placeholder": "总结全年典型项目案例、技术创新、管理改进及团队协作经验……"
+          },
+          {
+            "id": "csl_yearly_next",
+            "title": "七、次年工作计划",
+            "type": "auto_suggest",
+            "editable": true,
+            "auto_source": "pending_tasks",
+            "placeholder": "选择未完成任务作为次年工作基础，或手动设定次年工作规划方向……"
+          }
+        ]
+      }
+    ]
+  }
+]
