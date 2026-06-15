@@ -618,6 +618,44 @@ async function generateReport() {
     }
   }
 
+  // 工程师模板：收集图表数据
+  var chartImages = [];
+  if (template && template.id === 'engineer') {
+    var projects = state.projects || [];
+    var filteredForChart = window.filterTasksByRange(state.tasks, startDate, endDate);
+
+    // Project progress bar chart data
+    var projectData = window.aggregateByProject(filteredForChart, projects);
+    if (projectData.length > 8) projectData = projectData.slice(0, 8);
+    var progressOpts = { title: '项目完成率对比', width: 600, height: 360, barColor: '#0071e3' };
+
+    // Project type distribution bar chart data
+    var typeData = window.aggregateByProjectType(projects);
+    var typeOpts = { title: '项目类型分布', width: 600, height: 360, barColor: '#ff9500' };
+
+    // Trend line chart data (monthly or weekly)
+    var periodType = reportType === 'yearly' ? 'month' : 'week';
+    var trendData = window.aggregateMultiPeriod(state.tasks, startDate, endDate, periodType);
+    var trendOpts = { title: reportType === 'yearly' ? '月度完成率趋势' : '周完成率趋势', width: 600, height: 360, lineColor: '#34c759' };
+
+    // Helper to render chart to buffer
+    function chartToBuffer(renderFn, data, opts) {
+      if (!data || data.length === 0) {
+        return Promise.resolve(new Uint8Array(0));
+      }
+      return new Promise(function(resolve) {
+        renderFn(data, opts, function(buffer) { resolve(buffer); });
+      });
+    }
+
+    // Store promises on window for later use
+    window.__engineerChartImages = {
+      progress: chartToBuffer(window.renderBarChart, projectData, progressOpts),
+      type: chartToBuffer(window.renderBarChart, typeData, typeOpts),
+      trend: chartToBuffer(window.renderLineChart, trendData, trendOpts)
+    };
+  }
+
 // 渲染报告
   var typeLabel = { weekly: '周报', monthly: '月报', yearly: '年终总结' }[reportType] || '报告';
   var container = document.getElementById('report-content');
@@ -701,6 +739,18 @@ async function generateReport() {
       }
     }
 
+
+    if (template && template.id === 'engineer') {
+      var chartHtml = '';
+      if (section.id.indexOf('kpi') >= 0 || section.id.indexOf('progress') >= 0) {
+        chartHtml += '<div id="chart-progress" class="report-chart"><p class="chart-loading">图表加载中...</p></div>';
+      } else if (section.id.indexOf('type_dist') >= 0) {
+        chartHtml += '<div id="chart-type" class="report-chart"><p class="chart-loading">图表加载中...</p></div>';
+      } else if (section.id.indexOf('trend') >= 0) {
+        chartHtml += '<div id="chart-trend" class="report-chart"><p class="chart-loading">图表加载中...</p></div>';
+      }
+      html += chartHtml;
+    }
     html += '</div>';
   });
 
@@ -714,6 +764,31 @@ async function generateReport() {
   
   container.innerHTML = html;
   document.getElementById('btn-export-docx').disabled = false;
+
+  // 工程师模板：图表图片渲染
+  if (window.__engineerChartImages && template && template.id === 'engineer') {
+    Promise.all([
+      window.__engineerChartImages.progress,
+      window.__engineerChartImages.type,
+      window.__engineerChartImages.trend
+    ]).then(function(buffers) {
+      var progressEl = document.getElementById('chart-progress');
+      var typeEl = document.getElementById('chart-type');
+      var trendEl = document.getElementById('chart-trend');
+      if (progressEl && buffers[0] && buffers[0].length > 0) {
+        var blob = new Blob([buffers[0]], { type: 'image/png' });
+        progressEl.innerHTML = '<img src="' + URL.createObjectURL(blob) + '" style="max-width:100%;border:1px solid #eee;border-radius:4px;" />';
+      }
+      if (typeEl && buffers[1] && buffers[1].length > 0) {
+        var blob = new Blob([buffers[1]], { type: 'image/png' });
+        typeEl.innerHTML = '<img src="' + URL.createObjectURL(blob) + '" style="max-width:100%;border:1px solid #eee;border-radius:4px;" />';
+      }
+      if (trendEl && buffers[2] && buffers[2].length > 0) {
+        var blob = new Blob([buffers[2]], { type: 'image/png' });
+        trendEl.innerHTML = '<img src="' + URL.createObjectURL(blob) + '" style="max-width:100%;border:1px solid #eee;border-radius:4px;" />';
+      }
+    });
+  }
 } catch(e) {
   document.getElementById('report-content').innerHTML = '<div style="text-align:center;color:#f66;padding:40px;font-size:13px;">❌ 生成报告时出错: ' + (e.message || e) + '</div>';
   console.error('Report generation error:', e);
@@ -750,8 +825,23 @@ async function exportDOCX() {
       data: s.data,
       aiContent: s.aiContent,
       placeholder: s.placeholder
-    }))
+    })),
+    chartImages: []
   };
+
+  // 工程师模板：包含图表图片
+  if (window.__engineerChartImages) {
+    var buffers = await Promise.all([
+      window.__engineerChartImages.progress,
+      window.__engineerChartImages.type,
+      window.__engineerChartImages.trend
+    ]);
+    reportData.chartImages = [
+      { sectionId: "progress", imageBuffer: buffers[0] },
+      { sectionId: "type", imageBuffer: buffers[1] },
+      { sectionId: "trend", imageBuffer: buffers[2] }
+    ];
+  }
 
   const result = await window.api.exportDocx(reportData);
   if (result && result.success) {
