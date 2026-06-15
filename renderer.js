@@ -830,22 +830,37 @@ async function exportDOCX() {
   };
 
   // 工程师模板：包含图表图片
-  if (window.__engineerChartImages) {
-    var buffers = await Promise.all([
-      window.__engineerChartImages.progress,
-      window.__engineerChartImages.type,
-      window.__engineerChartImages.trend
-    ]);
-    reportData.chartImages = [
-      { sectionId: "progress", imageBuffer: buffers[0] },
-      { sectionId: "type", imageBuffer: buffers[1] },
-      { sectionId: "trend", imageBuffer: buffers[2] }
-    ];
+  try {
+    if (window.__engineerChartImages) {
+      var chartProgress = window.__engineerChartImages.progress;
+      var chartType = window.__engineerChartImages.type;
+      var chartTrend = window.__engineerChartImages.trend;
+      if (chartProgress && chartType && chartTrend) {
+        var buffers = await Promise.all([chartProgress, chartType, chartTrend]);
+        reportData.chartImages = [
+          { sectionId: "progress", imageBuffer: buffers[0] },
+          { sectionId: "type", imageBuffer: buffers[1] },
+          { sectionId: "trend", imageBuffer: buffers[2] }
+        ];
+      }
+    }
+  } catch(e) {
+    console.log('Chart image capture failed:', e);
   }
 
-  const result = await window.api.exportDocx(reportData);
-  if (result && result.success) {
-    console.log('DOCX exported to:', result.filePath);
+  try {
+    const result = await window.api.exportDocx(reportData);
+    if (result && result.success) {
+      console.log('DOCX exported to:', result.filePath);
+      alert('✅ 报告已导出到：' + result.filePath);
+    } else if (result && result.reason === 'cancelled') {
+      // 用户取消，不提示
+    } else {
+      alert('❌ 导出失败：' + (result ? (result.error || result.reason || '未知错误') : '无响应'));
+    }
+  } catch(e) {
+    console.error('Export error:', e);
+    alert('❌ 导出出错：' + e.message);
   }
 }
 
