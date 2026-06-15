@@ -267,7 +267,11 @@ app.whenReady().then(() => {
       }
       return { success: true };
     } catch(e) {
-      return { success: false, error: e.message };
+      var errMsg = e.message || String(e);
+      if (e.cause) errMsg += " (cause: " + e.cause + ")";
+      if (e.code) errMsg += " (code: " + e.code + ")";
+      if (e.name && e.name !== "Error") errMsg += " (type: " + e.name + ")";
+      return { success: false, error: errMsg };
     }
   });
 
@@ -278,6 +282,7 @@ app.whenReady().then(() => {
         endpoint = 'http://' + endpoint;
       }
       const controller = new AbortController();
+      if (!model) model = 'deepseek-chat';
       var isLocalEndpoint = endpoint && (endpoint.indexOf('localhost') >= 0 || endpoint.indexOf('127.0.0.1') >= 0);
       const timeoutId = setTimeout(function() { controller.abort(); }, isLocalEndpoint ? 600000 : 120000);
       const response = await fetch(endpoint + '/chat/completions', {
@@ -305,7 +310,11 @@ app.whenReady().then(() => {
       const data = await response.json();
       return { success: true, content: data.choices[0].message.content };
     } catch(e) {
-      return { success: false, error: e.message };
+      var errMsg = e.message || String(e);
+      if (e.cause) errMsg += " (cause: " + e.cause + ")";
+      if (e.code) errMsg += " (code: " + e.code + ")";
+      if (e.name && e.name !== "Error") errMsg += " (type: " + e.name + ")";
+      return { success: false, error: errMsg };
     }
   });
 
