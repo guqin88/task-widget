@@ -1325,6 +1325,7 @@ window.deletePhase = deletePhase;
 window.selectSubItemTab = selectSubItemTab;
 window.deleteSubItem = deleteSubItem;
 window.onTaskProjectChange = onTaskProjectChange;
+window.deleteProject = deleteProject;
 
 // 报告视图
 window.openReportView = openReportView;
