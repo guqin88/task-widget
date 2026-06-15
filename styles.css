@@ -733,3 +733,21 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: -apple-sy
   opacity: 1;
   color: #ff3b30;
 }
+
+/* 单项操作按钮 */
+.si-action {
+  cursor: pointer;
+  font-size: 12px;
+  opacity: 0.4;
+  margin-left: 2px;
+  transition: opacity 0.15s;
+  vertical-align: middle;
+}
+.si-action:hover {
+  opacity: 1;
+}
+.subitem-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}

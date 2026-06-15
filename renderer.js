@@ -1049,13 +1049,13 @@ function renderProjectDetail() {
     '<span class="pi-name">' + esc(project.name) + '</span>' +
     '<span class="pi-tag ' + statusClass + '">' + esc(project.status) + '</span>' +
     '<span class="pi-client">委托单位：' + esc(project.client || '未填写') + '</span>' +
-    '<span class="pi-edit" onclick="editProject(\'' + project.id + '\')" title="编辑项目">✏️</span> <span class="pi-delete" onclick="deleteProject(\' + project.id + \')" title="删除项目">🗑</span>' +
+    '<span class="pi-edit" onclick="editProject(\'' + project.id + '\')" title="编辑项目">✏️</span> <span class="pi-delete" onclick="deleteProject(\'' + project.id + '\')" title="删除项目">🗑</span>' +
     '</div>';
   
   // 单项 Tab 条
   html += '<div class="subitem-tabs">';
   subItems.forEach(s => {
-    html += '<span class="subitem-tab' + (s.id === state.selectedSubItemId ? ' active' : '') + '" onclick="selectSubItemTab(\'' + s.id + '\')">' + esc(s.name) + '</span>';
+    html += '<span class="subitem-tab' + (s.id === state.selectedSubItemId ? ' active' : '') + '" onclick="selectSubItemTab(\'' + s.id + '\')">' + esc(s.name) + ' <span class="si-action" onclick="event.stopPropagation();editSubItem(\'' + s.id + '\')" title="编辑">✏️</span> <span class="si-action" onclick="event.stopPropagation();deleteSubItem(\'' + s.id + '\')" title="删除">🗑</span></span>';
   });
   html += '<span class="subitem-tab add-tab" onclick="openSubItemModal()">+ 添加单项</span>';
   html += '</div>';
@@ -1171,6 +1171,7 @@ function renderGanttChart(project) {
 
 // === 项目 CRUD 弹窗 ===
 var _editingProjectId = null;
+var _editingSubItemId = null;
 
 function openProjectModal(editId) {
   _editingProjectId = editId || null;
@@ -1242,8 +1243,20 @@ async function deleteProject(id) {
 }
 
 // === 单项弹窗 ===
-function openSubItemModal() {
+function editSubItem(id) {
+  openSubItemModal(id);
+}
+
+function openSubItemModal(editId) {
+  _editingSubItemId = editId || null;
   document.getElementById('subitem-name-input').value = '';
+  if (editId) {
+    var project = state.projects.find(function(p) { return p.id === state.selectedProjectId; });
+    if (project) {
+      var subItem = project.subItems.find(function(s) { return s.id === editId; });
+      if (subItem) document.getElementById('subitem-name-input').value = subItem.name;
+    }
+  }
   document.getElementById('subitem-modal').classList.add('active');
   setTimeout(function() { document.getElementById('subitem-name-input').focus(); }, 50);
 }
@@ -1255,10 +1268,17 @@ function closeSubItemModal() {
 async function confirmSubItem() {
   var name = document.getElementById('subitem-name-input').value.trim();
   if (!name || !state.selectedProjectId) return;
-  var result = await window.api.addSubItem(state.selectedProjectId, name);
-  var idx = state.projects.findIndex(function(p) { return p.id === state.selectedProjectId; });
-  if (idx >= 0) state.projects[idx] = result.project;
-  state.selectedSubItemId = result.subItem.id;
+  if (_editingSubItemId) {
+    var project = await window.api.updateSubItem(state.selectedProjectId, _editingSubItemId, name);
+    var idx = state.projects.findIndex(function(p) { return p.id === state.selectedProjectId; });
+    if (idx >= 0) state.projects[idx] = project;
+  } else {
+    var result = await window.api.addSubItem(state.selectedProjectId, name);
+    var idx = state.projects.findIndex(function(p) { return p.id === state.selectedProjectId; });
+    if (idx >= 0) state.projects[idx] = result.project;
+    state.selectedSubItemId = result.subItem.id;
+  }
+  _editingSubItemId = null;
   closeSubItemModal();
   renderProjectView();
 }
