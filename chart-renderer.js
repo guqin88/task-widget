@@ -97,7 +97,7 @@ function renderLineChart(data, options, callback) {
     ctx.textAlign = 'center';
     ctx.fillText(title, w / 2, 24);
   }
-  var maxVal = 100;
+  var maxVal = 0;
   data.forEach(function(d) { if (d.value > maxVal) maxVal = Math.ceil(d.value / 10) * 10; });
   if (maxVal === 0) maxVal = 100;
   ctx.strokeStyle = '#e5e5e5';
@@ -108,7 +108,7 @@ function renderLineChart(data, options, callback) {
     ctx.fillStyle = '#888888';
     ctx.font = '11px system-ui, sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText(Math.round(maxVal * i / 4) + '%', pad.left - 5, y + 4);
+    ctx.fillText(Math.round(maxVal * i / 4) + '', pad.left - 5, y + 4);
   }
   var points = [];
   data.forEach(function(d, idx) {
@@ -139,7 +139,7 @@ function renderLineChart(data, options, callback) {
     ctx.fillStyle = '#333333';
     ctx.font = 'bold 11px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(p.value + '%', p.x, p.y - 12);
+    ctx.fillText(p.value + '', p.x, p.y - 12);
   });
   points.forEach(function(p) {
     ctx.fillStyle = '#666666';
