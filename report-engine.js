@@ -341,7 +341,7 @@ function aggregateMultiPeriod(tasks, startDate, endDate, periodType) {
   var periods = {};
 
   function periodKey(date, type) {
-    if (type === 'month') return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
+    if (type === 'month') return date.getFullYear() + '-' + (date.getMonth() + 1 < 10 ? '0' : '') + (date.getMonth() + 1);
     var diffDays = Math.floor((date - s) / (24 * 60 * 60 * 1000));
     var weekNum = Math.floor(diffDays / 7) + 1;
     return '第' + weekNum + '周';
@@ -359,7 +359,7 @@ function aggregateMultiPeriod(tasks, startDate, endDate, periodType) {
   });
 
   var result = [];
-  Object.keys(periods).sort().forEach(function(k) {
+  Object.keys(periods).sort(function(a, b) { var na = parseInt(a.replace(/\D/g, ""), 10) || 0; var nb = parseInt(b.replace(/\D/g, ""), 10) || 0; if (na !== nb) return na - nb; return a.localeCompare(b); }).forEach(function(k) {
     var p = periods[k];
     result.push({ label: k, rate: p.total > 0 ? Math.round((p.done / p.total) * 100) : 0 });
   });
