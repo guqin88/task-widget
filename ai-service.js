@@ -86,12 +86,14 @@ function buildReportPrompts(template, reportType, tasks, stats) {
   }
 
   userContent += '\n===== 已完成任务 =====\n';
-  doneTasks.forEach(function(t) {
+  var doneLimit = doneTasks.slice(0, 50);
+  doneLimit.forEach(function(t) {
     userContent += '- ' + t.title + ' [' + t.priority + ']' + (t.category ? ' · ' + t.category : '') + (t.dueDate ? ' 截止：' + t.dueDate : '') + '\n';
   });
 
   userContent += '\n===== 待办任务 =====\n';
-  pendingTasks.forEach(function(t) {
+  var pendingLimit = pendingTasks.slice(0, 50);
+  pendingLimit.forEach(function(t) {
     var overdueTag = t.dueDate && t.dueDate < today ? ' ⚠️已逾期' : '';
     userContent += '- ' + t.title + ' [' + t.priority + ']' + (t.category ? ' · ' + t.category : '') + (t.dueDate ? ' 截止：' + t.dueDate : '') + overdueTag + '\n';
   });

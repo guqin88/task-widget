@@ -298,7 +298,7 @@ app.whenReady().then(() => {
             { role: 'user', content: userPrompt }
           ],
           temperature: 0.85,
-          max_tokens: 8192
+          max_tokens: 2048
         }),
         signal: controller.signal
       });
