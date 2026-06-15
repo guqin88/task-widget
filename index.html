@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务清单</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- 标题栏（可拖拽） -->
+  <div class="titlebar">
+    <span class="dot dot-r" title="隐藏到后台"></span>
+    <span class="dot dot-y" title="最小化"></span>
+    <span class="dot dot-g" title="缩放窗口"></span>
+  </div>
+  
+  <!-- === 紧凑模式 === -->
+  <div id="compact-view" class="view active">
+    <div class="compact-header">
+      <h2>📋 任务清单</h2>
+      <div class="compact-actions">
+        <button onclick="switchView('expanded')" class="icon-btn" title="展开">⤢</button>
+      </div>
+    </div>
+    
+    <div class="compact-filters" id="compact-filters">
+      <button class="filter-pill active" data-filter="all">全部</button>
+      <button class="filter-pill" data-filter="today">今日</button>
+      <button class="filter-pill" data-filter="week">本周</button>
+      <button class="filter-pill" data-filter="high">🔴高</button>
+    </div>
+    
+    <div class="compact-list" id="compact-list">
+      <!-- 由 JS 渲染 -->
+    </div>
+    
+    <div class="add-row">
+      <input type="text" id="add-input" placeholder="添加新任务..." />
+      <button class="add-btn" onclick="quickAdd()">+</button>
+    </div>
+    
+    <div class="progress-row">
+      <span class="progress-text" id="progress-text">0/0 已完成</span>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+  
+  <!-- === 展开模式 === -->
+  <div id="expanded-view" class="view">
+    <div class="expanded-top">
+      <h2>📋 任务管理工作台</h2>
+      <div class="top-actions">
+        <button class="add-primary" onclick="openModal()">+ 新增任务</button>
+        <button onclick="handleExport()">📤 导出</button>
+        <button onclick="openReportView()">📄 生成报告</button>
+        <button onclick="openAISettings()">⚙️ AI</button>
+        <button onclick="openProjectView()">📋 项目管理</button>
+        <button onclick="switchView('compact')">⤡ 缩小</button>
+      </div>
+    </div>
+    
+    <div class="main-layout">
+      <!-- 左侧面板 -->
+      <div class="left-panel" id="left-panel">
+        <!-- 小日历 -->
+        <div class="card">
+          <div class="small-cal-header">
+            <span class="month" id="cal-month-label">2026.06</span>
+            <div class="nav-btns"><button onclick="changeMonth(-1)">◀</button><button onclick="changeMonth(1)">▶</button></div>
+          </div>
+          <div class="small-cal-grid" id="small-cal-grid"></div>
+        </div>
+        
+        <!-- 今日计划 -->
+        <div class="card">
+          <h3>📌 今日计划 · <span id="today-label"></span></h3>
+          <div id="today-stats"></div>
+        </div>
+        
+        <!-- 本月计划 -->
+        <div class="card">
+          <h3>📦 本月计划情况</h3>
+          <div id="month-stats"></div>
+        </div>
+        
+        <!-- 本月重点 -->
+        <div class="card">
+          <h3>⭐ 本月重点计划</h3>
+          <div id="key-tasks"></div>
+        </div>
+      </div>
+      
+      <!-- 右侧面板 -->
+      <div class="right-panel">
+        <!-- 柱状图 -->
+        <div class="card chart-card">
+          <h3>📊 每日完成率 · <span id="chart-month-label"></span></h3>
+          <div class="chart-wrap"><div class="chart" id="chart"></div></div>
+          <div class="legend-row" id="chart-legend">
+            <span class="l-item"><span class="l-s" style="background:#34c759"></span> ≥80%</span>
+            <span class="l-item"><span class="l-s" style="background:#ff9500"></span> 50-80%</span>
+            <span class="l-item"><span class="l-s" style="background:#ff3b30"></span> &lt;50%</span>
+            <span class="l-item"><span class="l-s" style="background:#e8e8ed"></span> 未到来</span>
+          </div>
+          
+          <div class="unfin-row" id="unfin-row">
+            <div class="unfin-card u"><div class="ul">🔴 未完成的紧急事项</div><div class="un"><span id="urgent-count">0</span><span class="unit">项</span></div><div class="us" id="urgent-sub"></div></div>
+            <div class="unfin-card n"><div class="ul">🟦 未完成的不紧急事项</div><div class="un"><span id="nonurgent-count">0</span><span class="unit">项</span></div><div class="us" id="nonurgent-sub"></div></div>
+          </div>
+        </div>
+        
+        <!-- 大日历 -->
+        <div class="card big-cal">
+          <div class="big-cal-header">
+            <span class="month">📅 <span id="big-month-label"></span></span>
+            <div class="nav-btns"><button onclick="changeMonth(-1)">◀</button><button onclick="changeMonth(1)">▶</button></div>
+          </div>
+          <div class="big-cal-grid" id="big-cal-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <!-- === 报告视图 === -->
+  <div id="report-view" class="view">
+    <div class="report-toolbar">
+      <span class="report-title">📄 生成报告</span>
+      <div style="flex:1"></div>
+      <button onclick="closeReportView()" class="report-back-btn">← 返回</button>
+    </div>
+    <div class="report-config-bar">
+      <div class="config-group">
+        <label>模板</label>
+        <select id="report-template-select" onchange="onTemplateChange()"></select>
+      </div>
+      <div class="config-group">
+        <label>报告类型</label>
+        <select id="report-type-select" onchange="onReportTypeChange()">
+          <option value="weekly">周报</option>
+          <option value="monthly" selected>月报</option>
+          <option value="yearly">年终总结</option>
+        </select>
+      </div>
+      <div class="config-group">
+        <label>开始日期</label>
+        <input type="date" id="report-date-start" />
+      </div>
+      <div class="config-group">
+        <label>结束日期</label>
+        <input type="date" id="report-date-end" />
+      </div>
+      <button class="btn-generate" onclick="generateReport()">🔄 生成报告</button>
+      <button class="btn-export" id="btn-export-docx" onclick="exportDOCX()" disabled>📥 Word</button>
+    </div>
+    <div class="report-content" id="report-content">
+      <div class="report-empty-hint">
+        <p>选择模板和报告类型，点击「生成报告」开始</p>
+        <p class="sub">系统会自动聚合该时间范围内的任务数据填充报告</p>
+      </div>
+    </div>
+  </div>
+  <!-- === 项目管理视图 === -->
+  <div id="project-view" class="view">
+    <div class="project-toolbar">
+      <button onclick="closeProjectView()" class="project-back-btn">← 返回</button>
+      <span class="title">📋 项目管理</span>
+    </div>
+    <div class="project-layout">
+      <div class="project-sidebar">
+        <div class="project-sidebar-header">
+          <h3>📁 项目列表</h3>
+          <button onclick="openProjectModal()" class="add-btn" title="新建项目">+</button>
+        </div>
+        <input class="project-search" id="project-search" placeholder="搜索项目..." oninput="filterProjectList(this.value)" />
+        <div class="project-list" id="project-list"></div>
+      </div>
+      <div class="project-detail" id="project-detail"></div>
+    </div>
+  </div>
+    <!-- 模态框 -->
+  <div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <h3>新增任务</h3>
+      <label>标题</label>
+      <textarea id="task-title-input" placeholder="输入任务名称" rows="2" style="resize:vertical;min-height:32px;width:100%;box-sizing:border-box;font-family:inherit;font-size:13px;padding:6px 8px;border:1px solid rgba(0,0,0,0.12);border-radius:6px;outline:none;"></textarea>
+      <label>优先级</label>
+      <select id="task-priority"><option value="P0">P0 - 紧急</option><option value="P1" selected>P1 - 中等</option><option value="P2">P2 - 低</option></select>
+      <label>分类</label>
+      <select id="task-category">
+        <option value="工作">工作</option>
+        <option value="个人">个人</option>
+      </select>
+      <label>状态</label>
+      <select id="task-status">
+        <option value="Todo">未开始</option>
+        <option value="Doing">进行中</option>
+        <option value="Done">已完成</option>
+      </select>
+      <label>截止日期</label>
+      <input type="date" id="task-due" />
+      <label>项目名称</label>
+      <select id="task-project-select" onchange="onTaskProjectChange()">
+        <option value="">无</option>
+      </select>
+      <label>单项名称</label>
+      <select id="task-subitem-select">
+        <option value="">无</option>
+      </select>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">取消</button>
+        <button class="btn-confirm" onclick="confirmAddTask()">确认</button>
+      </div>
+    </div>
+</div>
+</div>
+<script src="report-engine.js"></script>
+<script src="ai-service.js"></script>
+<script src="renderer.js"></script>
+<!-- === AI 设置面板 === -->
+<div class="modal-overlay" id="ai-settings-overlay" onmousedown="if(event.target===this)closeAISettings()">
+  <div class="modal ai-settings-modal">
+    <h3>⚙️ AI 服务配置</h3>
+
+    <label>提供商</label>
+    <select id="ai-provider" onchange="onAIProviderChange()">
+      <option value="deepseek">DeepSeek</option>
+      <option value="qwen">通义千问</option>
+      <option value="moonshot">月之暗面</option>
+      <option value="glm">智谱 GLM</option>
+      <option value="custom">自定义</option>
+    </select>
+
+    <label>API 地址</label>
+    <input type="text" id="ai-endpoint" placeholder="https://api.deepseek.com" />
+
+    <label>API Key</label>
+    <input type="password" id="ai-apikey" placeholder="sk-..." />
+
+    <label>模型名称</label>
+    <input type="text" id="ai-model" placeholder="deepseek-v4-flash" />
+
+    <div style="margin: 10px 0;">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="ai-enabled" checked />
+        生成报告时使用 AI
+      </label>
+    </div>
+
+    <div style="font-size:11px;color:#999;margin:8px 0;">
+      💡 选「自定义」可接入本地模型，地址前无需加 http://，不支持 Key
+Ollama: localhost:11434/v1（需填写模型名，如 llama3/qwen2/deepseek-r1）
+LM Studio: localhost:1234/v1 · AnythingLLM: localhost:3001/api
+    </div>
+
+    <div id="ai-test-result" style="font-size:12px;margin-top:8px;"></div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="testAIConnection()">测试连接</button>
+      <button class="btn-cancel" onclick="closeAISettings()">取消</button>
+      <button class="btn-confirm" onclick="saveAIConfig()">保存配置</button>
+    </div>
+  </div>
+</div>
+
+<!-- === 日期任务弹窗 === -->
+<div class="modal-overlay" id="day-tasks-overlay" onclick="if(event.target===this)closeDayTasks()">
+  <div class="modal day-tasks-modal">
+    <h3 id="day-tasks-date">📅</h3>
+    <div id="day-tasks-list"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeDayTasks()">关闭</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- === 新增/编辑项目弹窗 === -->
+<div class="modal-overlay project-modal" id="project-modal" onclick="if(event.target===this)closeProjectModal()">
+  <div class="modal">
+    <h3 id="project-modal-title">新增项目</h3>
+    <label>项目名称</label>
+    <input type="text" id="project-name-input" placeholder="输入项目名称" />
+    <label>项目类型</label>
+    <select id="project-type-input">
+      <option value="">请选择</option>
+      <option value="建筑">建筑</option>
+      <option value="电气">电气</option>
+      <option value="线路">线路</option>
+      <option value="农配网">农配网</option>
+      <option value="技改大修">技改大修</option>
+      <option value="其他">其他</option>
+      <option value="编制概算">编制概算</option>
+      <option value="初设评审">初设评审</option>
+      <option value="编制预算、限价及清单">编制预算、限价及清单</option>
+      <option value="施工图预算评审、限价及清单审核">施工图预算评审、限价及清单审核</option>
+      <option value="结算审价">结算审价</option>
+      <option value="结算审核">结算审核</option>
+      <option value="结算审计">结算审计</option>
+      <option value="全过程造价咨询">全过程造价咨询</option>
+    </select>
+    <label>委托单位</label>
+    <input type="text" id="project-client-input" placeholder="输入委托单位名称" />
+    <label>项目状态</label>
+    <select id="project-status-input">
+      <option value="待实施">待实施</option>
+      <option value="进行中" selected>进行中</option>
+      <option value="已完结">已完结</option>
+      <option value="暂停">暂停</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeProjectModal()">取消</button>
+      <button class="btn-confirm" onclick="confirmProject()">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- === 新增单项弹窗 === -->
+<div class="modal-overlay" id="subitem-modal" onclick="if(event.target===this)closeSubItemModal()">
+  <div class="modal">
+    <h3>添加单项</h3>
+    <label>单项名称</label>
+    <input type="text" id="subitem-name-input" placeholder="如：主变基础施工" />
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeSubItemModal()">取消</button>
+      <button class="btn-confirm" onclick="confirmSubItem()">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- === 新增/编辑阶段弹窗 === -->
+<div class="modal-overlay" id="phase-modal" onclick="if(event.target===this)closePhaseModal()">
+  <div class="modal">
+    <h3 id="phase-modal-title">添加阶段</h3>
+    <label>阶段名称</label>
+    <select id="phase-name-input">
+      <option value="">请选择</option>
+      <option value="初步设计阶段">初步设计阶段</option>
+      <option value="施工图设计阶段">施工图设计阶段</option>
+      <option value="发承包阶段">发承包阶段</option>
+      <option value="设计交底与图纸会审阶段">设计交底与图纸会审阶段</option>
+      <option value="技经交底阶段">技经交底阶段</option>
+      <option value="进度款支付阶段">进度款支付阶段</option>
+      <option value="设计变更、现场签证阶段">设计变更、现场签证阶段</option>
+      <option value="分部结算阶段">分部结算阶段</option>
+      <option value="三量核查阶段">三量核查阶段</option>
+      <option value="询价与核价阶段">询价与核价阶段</option>
+      <option value="竣工结算阶段">竣工结算阶段</option>
+      <option value="运营阶段">运营阶段</option>
+    </select>
+    <div class="form-row" style="display:flex;gap:8px;">
+      <div style="flex:1;"><label>开始日期</label><input type="date" id="phase-start-input" /></div>
+      <div style="flex:1;"><label>结束日期</label><input type="date" id="phase-end-input" /></div>
+    </div>
+    <label>状态</label>
+    <select id="phase-status-input">
+      <option value="pending">未开始</option>
+      <option value="in_progress">进行中</option>
+      <option value="completed">已完成</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closePhaseModal()">取消</button>
+      <button class="btn-confirm" onclick="confirmPhase()">确认</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
