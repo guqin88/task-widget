@@ -3,6 +3,10 @@ const path = require('path');
 const fs = require('fs');
 const { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, AlignmentType, ImageRun } = require('docx');
 
+const { Agent, setGlobalDispatcher } = require("undici");
+const agent = new Agent({ headersTimeout: 300000, bodyTimeout: 600000 });
+setGlobalDispatcher(agent);
+
 const DATA_PATH = path.join(app.getPath('userData'), 'task-widget-tasks.json');
 
 function loadData() {
@@ -298,7 +302,7 @@ app.whenReady().then(() => {
             { role: 'user', content: userPrompt }
           ],
           temperature: 0.85,
-          max_tokens: 2048
+          max_tokens: 4096
         }),
         signal: controller.signal
       });
