@@ -1,0 +1,19 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Shell scripts should use LF
+*.sh text eol=lf
+*.command text eol=lf
+
+# Batch files should use CRLF
+*.bat text eol=crlf
+
+# JavaScript and web files - LF for consistency
+*.js text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+
+# Git files
+.gitattributes text eol=lf
+.gitignore text eol=lf
